@@ -87,10 +87,14 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Sayfa değişince menü açık kalmasın.
-  useEffect(() => {
+  // Sayfa değişince menü açık kalmasın (geri/ileri tuşları dahil; menüdeki
+  // tıklamalar zaten go() içinde kapatıyor). Effect yerine render sırasında:
+  // effect'te menü önce açık halde bir kare çiziliyordu.
+  const [prevPath, setPrevPath] = useState(location.pathname);
+  if (location.pathname !== prevPath) {
+    setPrevPath(location.pathname);
     setMenuOpen(false);
-  }, [location.pathname]);
+  }
 
   // Dışarı tıklama ve Escape ile kapanma.
   useEffect(() => {

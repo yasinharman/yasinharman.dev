@@ -64,9 +64,13 @@ jobs:
         working-directory: frontend
         run: npm ci
 
-      # Lint yok: package.json'da bir `lint` script'i duruyor ama eslint ne
-      # bağımlılıklarda ne de konfigürasyonda var — çalıştırılamıyor.
-      # Build yine de değerli: cevap render'ı (MessageBody.jsx) JSX ve bozuk
+      # Uyarı da hata sayılıyor (--max-warnings 0). İlk koşuda useTypewriter'da
+      # hiç çalışmayan bir duraklama yakaladı; kural setinin değeri bu.
+      - name: Lint
+        working-directory: frontend
+        run: npm run lint
+
+      # Build ayrıca değerli: cevap render'ı (MessageBody.jsx) JSX ve bozuk
       # import hatalarını buradan başka hiçbir yerde yakalamıyoruz.
       - name: Build
         working-directory: frontend

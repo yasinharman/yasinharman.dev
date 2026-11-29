@@ -84,7 +84,7 @@ export function ProjectsPage() {
           </h1>
 
           <div className="w-full grid grid-cols-1 lg:grid-cols-2 items-start gap-8 md:gap-10">
-            {PROJECTS_DATA.map((project, index) => {
+            {PROJECTS_DATA.map((project) => {
               const isExpanded = expandedId === project.id;
 
               return (
