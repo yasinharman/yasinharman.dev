@@ -39,7 +39,7 @@ export const translations = {
         "Yasin'in iletişim bilgileri neler?",
         "Yasin'in projelerinden bahsedebilir misin?",
         "Yasin'in kullanabildiği teknolojiler neler?",
-        'Yasin hangi sosyal etkinliklere katıldı?',
+        'Yasin hangi topluluklarda yer alıyor?',
       ],
     },
 
@@ -106,7 +106,7 @@ export const translations = {
         "What are Yasin's contact details?",
         "Can you tell me about Yasin's projects?",
         'Which technologies can Yasin work with?',
-        'Which community events has Yasin taken part in?',
+        'Which communities is Yasin part of?',
       ],
     },
 

@@ -58,7 +58,7 @@ const PROJECTS_DATA = [
       tr: 'İşe alım uzmanlarının benim hakkımda öğrenmek istediklerini hızlı bir şekilde öğrenebilmesi adına benim hakkımdaki soruları cevaplamak üzere eğittiğim yapay zeka ajanı.',
       en: 'An AI agent I trained to answer questions about me, so recruiters can find out what they want to know about me quickly.',
     },
-    techStack: ['React', 'Vite', 'RAG', 'OpenAI API', 'n8n', 'Supabase', 'Docker', 'Dokploy']
+    techStack: ['React', 'Vite', 'FastAPI', 'LangChain', 'RAG', 'OpenAI API', 'Cohere', 'Supabase', 'Docker', 'Coolify']
   }
 ];
 

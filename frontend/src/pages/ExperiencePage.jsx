@@ -42,19 +42,19 @@ const EXPERIENCE_DATA = [
     link: null,
     highlights: {
       tr: [
-        "Şirketin satış yaptığı Etsy ve Shopify platformlarındaki ham e-ticaret verilerini (yaklaşık 172.000 sipariş, iadeler ve ürün performans verileri) tek merkezde toplayan PostgreSQL veritabanını tasarladım; platform API'lerinin sunmadığı verileri reverse engineering ile web scraping yaparak elde ettim ve iki platformdaki müşteri kayıtlarını e-posta üzerinden eşleştirerek tek müşteri kimliği altında birleştirdim.",
-        "Bu verileri kullanarak, 175.000'den fazla müşteriyi toplam harcaması, alışveriş sıklığı, satın alma eğilimi ve müşteriyi kaybetme riski gibi metriklere göre pazarlama segmentlerine (VIP, aggressive, retention, negative) ayıran Customer/Product Scoring Engine adlı botu Python kullanarak geliştirdim.",
-        'Aynı botun ürün tarafında, her ürünü kârlılık, satış dönüşüm oranı, reklam getirisi (ROAS) ve stok durumuna göre puanlayarak hangi ürüne ne kadar reklam bütçesi ayrılması gerektiğini belirleyen skorlama modülünü geliştirdim.',
-        'Botun ürettiği müşteri segmentlerini, Meta (Facebook/Instagram) reklam kampanyalarında hedef kitle ve hariç tutma listeleri (Custom Audience) olarak kullanılmak üzere her gece reklam platformuna otomatik yükleyen senkronizasyon botunu geliştirdim; tüm sistemi Docker ile bulut sunucu üzerinde zamanlanmış görevler halinde 7/24 çalıştırdım.',
+        "Shopify verilerini işleyen 8 aşamalı günlük ETL pipeline'ını ve Etsy verileriyle ortak PostgreSQL analytics layer'ını geliştirdim; müşteri, sipariş, ürün, stok ve iade verilerini incremental sync ve otomatik data quality kontrolleriyle analiz ve skorlama için hazır hâle getirdim.",
+        "Explainable Customer/Product Scoring Engine geliştirerek 176.956 müşteri ve 618 ürünü; LTV, purchase propensity, churn risk ve RFM gibi metriklere göre skorladım ve CRM ile reklam kampanyalarında kullanılabilecek segmentlere ayırdım.",
+        "Production data pipeline'larını retry, idempotent batch processing ve job monitoring mekanizmalarıyla daha güvenilir hâle getirdim; müşteri eşleştirme, sipariş durumu ve iade hesaplamalarındaki veri tutarsızlıklarını root cause analysis ile tespit ederek giderdim.",
+        "Dört müşteri segmentini, en büyük audience'da 128 binin üzerinde kayıt ölçeğinde, her gece Meta Custom Audiences ve Google Customer Match'e aktaran Docker-based sync pipeline'ını geliştirdim; SHA-256 identity hashing, health checks ve hata loglarıyla güvenli ve izlenebilir bir operasyon kurdum.",
       ],
       en: [
-        'Designed the PostgreSQL database that centralises the raw e-commerce data from the Etsy and Shopify platforms the company sells on (roughly 172,000 orders, returns and product performance data); obtained the data the platform APIs did not expose through reverse engineering and web scraping, and merged customer records from both platforms into a single customer identity by matching e-mail addresses.',
-        'Using that data, built a bot called the Customer/Product Scoring Engine in Python that sorts more than 175,000 customers into marketing segments (VIP, aggressive, retention, negative) by metrics such as total spend, purchase frequency, buying propensity and churn risk.',
-        'On the product side of the same bot, developed the scoring module that rates every product by profitability, sales conversion rate, return on ad spend (ROAS) and stock level, determining how much ad budget each product should receive.',
-        'Developed the synchronisation bot that uploads the customer segments the bot produces to Meta (Facebook/Instagram) every night, to be used as target audience and exclusion lists (Custom Audience) in ad campaigns; ran the whole system 24/7 as scheduled jobs on a cloud server with Docker.',
+        "Built an 8-stage daily ETL pipeline for Shopify and a shared PostgreSQL analytics layer with Etsy; prepared customer, order, product, inventory, and refund data for analysis and scoring through incremental sync and automated data quality checks.",
+        "Developed an explainable Customer/Product Scoring Engine that scored 176,956 customers and 618 products using metrics including LTV, purchase propensity, churn risk, and RFM, producing segments ready for CRM and advertising campaigns.",
+        "Improved production data pipeline reliability with retry mechanisms, idempotent batch processing, and job monitoring; used root cause analysis to identify and resolve data inconsistencies in customer matching, order status, and refund calculations.",
+        "Built a Docker-based nightly sync pipeline that delivered four customer segments—scaling to 128K+ records in the largest audience—to Meta Custom Audiences and Google Customer Match, with SHA-256 identity hashing, health checks, and error logging.",
       ],
     },
-    techStack: ['Python', 'PostgreSQL', 'Web Scraping', 'Meta Marketing API', 'Docker'],
+    techStack: ['Python', 'PostgreSQL', 'ETL', 'Meta Custom Audiences', 'Google Customer Match', 'Docker'],
   },
   {
     id: 'upwork',
@@ -66,19 +66,19 @@ const EXPERIENCE_DATA = [
     link: 'https://www.upwork.com/freelancers/~013fbee1828b285d61',
     highlights: {
       tr: [
-        "Outlier platformunda, Python, Go ve Rust projelerindeki açık kaynak pull request'lerden yola çıkarak, gelişmiş kodlama ajanlarını gerçek projelerdeki kod düzenleme işleri üzerinde ölçen değerlendirme görevleri hazırladım; her görevde bir problem tanımı, public API arayüz tanımı, geçti/kaldı şeklinde net kriterler ve değişen kodu kapsayan bir test paketi yer alıyor.",
-        'Görevlerin zorluğunu rastgeleye bırakmadım: örnek çözümde doğrudan kopyalanabilecek kısımlar ile koda bakıp anlaşılması gereken davranışı ayırdım ve kriterleri ikincisine bağladım. Böylece tanımı kopyalamak geçmeye yetmiyor.',
-        'Her görevi, aynı sonucu tekrar üretebilen Docker ortamlarında birkaç aşamalı bir kontrolden geçirdim: örnek çözümün tam puan alması, farklı modellerin kriterler üzerinde aynı sonuca varması ve görevin yeterince zor sayılması için gelişmiş bir ajanın zorunlu kriterlerden en az birinde takılması.',
-        'Upwork platformunda çeşitli otomasyon ve AI training işleri üzerinden bugüne kadar 1600$ üzerinde kazanç elde ettim.',
+        "Scale AI ile kontratlı olarak çeşitli projelerde, yazılım geliştirme odaklı gerçek kullanıcı ihtiyaçlarını (PR ve codebase'lerde bug analizi, regression test ve patch üretimi, release-readiness doğrulaması) multi-turn LLM evaluation ve benchmark senaryolarına dönüştürdüm; iki frontier modeli aynı prompt ve ortam koşullarında karşılaştırdım.",
+        "Kod, doküman, sunum, e-posta, takvim ve browser tabanlı agent workflow'larını; safety, factuality, instruction following, memory, communication ve tool reliability boyutlarında değerlendiren rubric ve LLM-as-a-judge kriterleri tasarlayıp doğruladım.",
+        "Model iddialarını code patch, test, dosya ve uygulama durumuyla doğruladım; başarısız run'larda capability gap ile connector, altyapı ve scoring hatalarını ayırarak root cause analysis gerçekleştirdim ve evaluation sürecinin güvenilirliğini artırdım.",
+        "Upwork üzerinden AI evaluation, AI training ve automation projelerinde bugüne kadar 11.000$+ değerinde iş ürettim.",
       ],
       en: [
-        'On the Outlier platform, built end-to-end evaluation tasks from merged open-source pull requests across Python, Go and Rust that measure frontier coding agents on real-world refactors — each with a problem statement, a public-API interface specification, binary pass/fail grading criteria and a diff-coverage test suite.',
-        'Engineered task difficulty as a design decision: separated the mechanically transcribable surface of each reference patch from the behaviour that has to be inferred, then anchored the grading criteria to the latter, so copying the specification is not enough to pass.',
-        'Validated every task in reproducible Docker environments through a multi-stage pipeline: a reference-solution run that had to score perfectly, multi-model agreement on the grading criteria, and a difficulty gate requiring a frontier agent to fail at least one mandatory criterion.',
-        'Have earned over $1,600 to date from various automation and AI training jobs on the Upwork platform.',
+        "As a contractor for Scale AI across multiple projects, translated software development needs (analyzing bugs in PRs and codebases, producing regression tests and patches, and validating release readiness) into multi-turn LLM evaluation and benchmark scenarios; compared two frontier models under identical prompts and environment conditions.",
+        "Designed and validated rubrics and LLM-as-a-judge criteria for agent workflows involving code, documents, presentations, email, calendars, and browsers across safety, factuality, instruction following, memory, communication, and tool reliability.",
+        "Verified model claims against code patches, tests, files, and application state; performed root cause analysis to separate capability gaps from connector, infrastructure, and scoring failures, improving evaluation reliability.",
+        "Delivered over $11,000 in client work through AI evaluation, AI training, and automation projects on Upwork.",
       ],
     },
-    techStack: ['LLM Evaluation', 'AI Agent Benchmarking', 'Python', 'Go', 'Rust', 'Docker', 'Test Design'],
+    techStack: ['LLM Evaluation', 'LLM-as-a-Judge', 'AI Agent Benchmarking', 'Rubric Design', 'Root Cause Analysis'],
   },
 ];
 
