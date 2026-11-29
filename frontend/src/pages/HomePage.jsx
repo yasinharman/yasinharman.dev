@@ -44,8 +44,15 @@ export function HomePage() {
 
   const chatSectionRef = useRef(null);
   const sessionIdRef = useRef(getOrCreateSessionId());
+  // Ayni anda tek istek. Hero formu sohbet acildiktan sonra da sayfada duruyor;
+  // yukari kaydirip oradan gonderilen ikinci soru ilkiyle paralel kosuyordu:
+  // ilki bitince "yaziyor" gostergesi kapaniyor, asama etiketleri karisiyordu.
+  // State yerine ref: ayni render icindeki iki tiklama da ayni degeri gorur.
+  const gonderiliyorRef = useRef(false);
 
   const handleSendMessage = async (messageText) => {
+    if (gonderiliyorRef.current) return;
+    gonderiliyorRef.current = true;
     // ADIM 2: Optimistic update — kullanıcı mesajını anında listeye ekle, "yazıyor" göstergesini aç, ilk mesajsa chat panelini mount et.
     const newUserMsg = { id: `${Date.now()}-user`, role: 'user', content: messageText };
     setMessages(prev => [...prev, newUserMsg]);
@@ -143,6 +150,7 @@ export function HomePage() {
         : t.chat.errorMessage;
       setMessages(prev => [...prev, { id: `${Date.now()}-err`, role: 'ai', content: metin }]);
     } finally {
+      gonderiliyorRef.current = false;
       setIsTyping(false);
       setStage(null);
     }
@@ -157,7 +165,7 @@ export function HomePage() {
 
   return (
     <main className="flex-1 flex flex-col">
-      <Hero onSearchSubmit={handleSendMessage} />
+      <Hero onSearchSubmit={handleSendMessage} isBusy={isTyping} />
       {isChatActive && (
         <div ref={chatSectionRef} className="w-full">
           <ChatInterface

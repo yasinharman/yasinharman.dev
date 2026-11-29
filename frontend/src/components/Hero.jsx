@@ -2,15 +2,16 @@ import { useState } from 'react';
 import { useTypewriter } from '../hooks/useTypewriter';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export function Hero({ onSearchSubmit }) {
+export function Hero({ onSearchSubmit, isBusy = false }) {
   const [inputValue, setInputValue] = useState('');
   const { t } = useLanguage();
   const placeholderText = useTypewriter(t.hero.placeholders);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (inputValue.trim()) {
+    if (inputValue.trim() && !isBusy) {
       onSearchSubmit(inputValue.trim());
+      setInputValue('');
     }
   };
 
@@ -51,11 +52,13 @@ export function Hero({ onSearchSubmit }) {
               placeholder={placeholderText}
               className="min-w-0 flex-1 bg-transparent border-none outline-none text-zinc-100 placeholder:text-zinc-600 text-base md:text-lg py-3 pl-4 pr-2 sm:pl-2 text-ellipsis"
               autoComplete="off"
+              // ChatInterface ile ayni tavan (ChatRequest.message max_length=4000).
+              maxLength={4000}
             />
 
             <button
               type="submit"
-              disabled={!inputValue.trim()}
+              disabled={!inputValue.trim() || isBusy}
               className="ml-2 bg-orange-600 hover:bg-orange-500 text-white p-3 rounded-full flex items-center justify-center transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-orange-600 shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:shadow-[0_0_30px_rgba(249,115,22,0.7)] hover:scale-105 active:scale-95"
             >
               <iconify-icon icon="solar:arrow-right-linear" width="22" height="22"></iconify-icon>
