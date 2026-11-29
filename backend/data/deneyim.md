@@ -8,64 +8,58 @@ Profesyonel yazılım deneyimi Mayıs 2026'da başlamıştır. Toplam deneyim s�
 Mayıs 2026'dan bugüne kadar geçen süredir. Aşağıdaki işler kısmen aynı dönemde
 paralel yürüdüğü için süreleri birbirine EKLENMEZ.
 
-- MegaGear — Software Engineer (Tam Zamanlı, Mayıs 2026 – Temmuz 2026). E-ticaret
-  veri altyapısı, Customer/Product Scoring Engine ve Meta reklam senkronizasyon
-  botu üzerinde çalıştı.
-- Upwork — Scale AI (Freelance, Mayıs 2026 – Günümüz). Outlier platformunda
-  kodlama ajanlarını ölçen değerlendirme görevleri hazırlıyor; LLM eğitimi ve
-  yanıt değerlendirme projelerinde görev alıyor.
+- MegaGear — Software Engineer (Tam Zamanlı, Mayıs 2026 – Temmuz 2026). Shopify
+  ve Etsy verileri için ETL pipeline'ı ve PostgreSQL analytics katmanı, Customer/
+  Product Scoring Engine ve müşteri segmentlerini reklam platformlarına aktaran
+  senkronizasyon pipeline'ı üzerinde çalıştı.
+- Upwork — Scale AI (Freelance, Mayıs 2026 – Günümüz). Scale AI ile kontratlı
+  olarak çok turlu LLM değerlendirme ve benchmark senaryoları, rubric ve
+  LLM-as-a-judge kriterleri tasarlıyor.
 
 ## MegaGear — Software Engineer (Tam Zamanlı, Mayıs 2026 – Temmuz 2026)
 
 Yasin Harman, e-ticaret şirketi MegaGear'da Software Engineer olarak tam zamanlı
-çalıştı. Bu görevde üç ana iş üzerinde çalıştı: e-ticaret veri altyapısı,
-Customer/Product Scoring Engine ve Meta reklam senkronizasyon botu.
+çalıştı. Veri altyapısı tarafında Shopify verilerini işleyen 8 aşamalı günlük ETL
+pipeline'ını ve Etsy verileriyle ortak PostgreSQL analytics katmanını geliştirdi;
+müşteri, sipariş, ürün, stok ve iade verilerini incremental sync ve otomatik data
+quality kontrolleriyle analiz ve skorlama için hazır hale getirdi.
 
-Veri altyapısı tarafında, şirketin satış yaptığı Etsy ve Shopify platformlarındaki
-ham e-ticaret verilerini (yaklaşık 172.000 sipariş, iadeler ve ürün performans
-verileri) tek merkezde toplayan PostgreSQL veritabanını tasarladı. Platform
-API'lerinin sunmadığı verileri reverse engineering ile web scraping yaparak elde
-etti ve iki platformdaki müşteri kayıtlarını e-posta üzerinden eşleştirerek tek
-müşteri kimliği altında birleştirdi.
+Customer/Product Scoring Engine adlı açıklanabilir (explainable) skorlama sistemini
+Python ile geliştirdi. Sistem 176.956 müşteriyi ve 618 ürünü LTV, satın alma
+eğilimi (purchase propensity), müşteriyi kaybetme riski (churn risk) ve RFM gibi
+metriklere göre skorlar; CRM ve reklam kampanyalarında kullanılabilecek
+segmentlere ayırır.
 
-Customer/Product Scoring Engine olarak adlandırılan botu Python ile geliştirdi. Bu
-bot 175.000'den fazla müşteriyi toplam harcaması, alışveriş sıklığı, satın alma
-eğilimi ve müşteriyi kaybetme riski gibi metriklere göre pazarlama segmentlerine
-(VIP, aggressive, retention, negative) ayırır. Aynı botun ürün tarafında, her ürünü
-kârlılık, satış dönüşüm oranı, reklam getirisi (ROAS) ve stok durumuna göre
-puanlayarak hangi ürüne ne kadar reklam bütçesi ayrılması gerektiğini belirleyen
-skorlama modülünü yazdı.
+Production veri pipeline'larını retry, idempotent batch processing ve job
+monitoring mekanizmalarıyla daha güvenilir hale getirdi. Müşteri eşleştirme,
+sipariş durumu ve iade hesaplamalarındaki veri tutarsızlıklarını root cause
+analysis ile tespit edip giderdi.
 
-Meta reklam senkronizasyon botunda ise, scoring engine'in ürettiği müşteri
-segmentlerini Meta (Facebook/Instagram) reklam kampanyalarında hedef kitle ve hariç
-tutma listeleri (Custom Audience) olarak kullanılmak üzere her gece reklam
-platformuna otomatik yükleyen sistemi geliştirdi. Tüm sistemi Docker ile bulut
-sunucu üzerinde zamanlanmış görevler halinde 7/24 çalıştırdı.
+Dört müşteri segmentini her gece Meta Custom Audiences ve Google Customer Match'e
+aktaran Docker tabanlı senkronizasyon pipeline'ını geliştirdi; en büyük hedef
+kitle 128 binin üzerinde kayıt içerir. Müşteri kimlik bilgilerini SHA-256 ile
+hash'leyerek, health check'ler ve hata loglarıyla güvenli ve izlenebilir bir
+operasyon kurdu.
 
 ## Upwork — Scale AI (Freelance, Mayıs 2026 – Günümüz)
 
-Yasin Harman, Scale AI ile Upwork üzerinden kontratlı olarak, Outlier platformunda
-AI Engineer (yapay zeka mühendisi) olarak çalışmaktadır. Büyük dil modellerinin
-(LLM) eğitilmesi ve yanıtlarının değerlendirilmesine yönelik projelerde görev alır;
-asıl işi, gelişmiş kodlama ajanlarının gerçek projelerdeki kod düzenleme işlerindeki
-başarısını ölçen değerlendirme görevleri hazırlamaktır.
+Yasin Harman, Upwork üzerinden Scale AI ile kontratlı olarak birden fazla yapay
+zeka değerlendirme (AI evaluation) projesinde çalışmaktadır. Yazılım geliştirme
+odaklı gerçek kullanıcı ihtiyaçlarını (pull request'lerde ve codebase'lerde bug
+analizi, regression test ve patch üretimi, release-readiness doğrulaması) çok
+turlu (multi-turn) LLM değerlendirme ve benchmark senaryolarına dönüştürür; iki
+frontier modeli aynı prompt ve ortam koşullarında karşılaştırır.
 
-Bu görevleri Python, Go ve Rust projelerindeki açık kaynak pull request'lerden yola
-çıkarak kurgular. Hazırladığı her görev bir problem tanımı, public API arayüz tanımı,
-geçti/kaldı şeklinde net değerlendirme kriterleri ve değişen kodu kapsayan bir test
-paketinden oluşur.
+Kod, doküman, sunum, e-posta, takvim ve tarayıcı tabanlı agent iş akışlarını
+güvenlik (safety), doğruluk (factuality), talimat takibi (instruction following),
+bellek (memory), iletişim ve tool güvenilirliği boyutlarında değerlendiren rubric
+ve LLM-as-a-judge kriterleri tasarlayıp doğrular.
 
-Görevlerin zorluğunu bilinçli olarak tasarlar: örnek çözümde doğrudan
-kopyalanabilecek kısımlar ile koda bakıp anlaşılması gereken davranışı birbirinden
-ayırır ve değerlendirme kriterlerini ikincisine bağlar. Böylece görev tanımını
-kopyalamak testi geçmeye yetmez, görev de ajanları gerçekten birbirinden ayırt eder.
+Model iddialarını code patch, test, dosya ve uygulama durumuyla doğrular.
+Başarısız çalışmalarda modelin yetenek eksikliğini (capability gap) connector,
+altyapı ve puanlama hatalarından ayırarak root cause analysis yapar ve
+değerlendirme sürecinin güvenilirliğini artırır.
 
-Hazırladığı her görevi, aynı sonucu tekrar üretebilen Docker ortamlarında birkaç
-aşamalı bir kontrolden geçirir: örnek çözümün tam puan alması, farklı modellerin
-değerlendirme kriterleri üzerinde aynı sonuca varması ve görevin yeterince zor
-sayılabilmesi için gelişmiş bir ajanın zorunlu kriterlerden en az birinde takılması
-gerekir.
-
-Yasin Harman, Upwork'te çeşitli otomasyon ve AI training işleri üzerinden bugüne
-kadar 1600$ üzerinde kazanç elde etmiştir. Upwork profili:
-upwork.com/freelancers/~013fbee1828b285d61
+Yasin Harman, Upwork üzerinden AI evaluation, AI training (yapay zeka eğitimi) ve
+otomasyon projelerinde bugüne kadar 11.000$'ın üzerinde değerde iş üretmiştir.
+Upwork profili: upwork.com/freelancers/~013fbee1828b285d61

@@ -54,3 +54,17 @@ def test_kb_query_yoksa_yalnizca_tarih_doner(monkeypatch):
     _kur(monkeypatch, [])
     mesajlar = asyncio.run(agent_modulu.initial_context(""))
     assert len(mesajlar) == 1 and "tarih" in mesajlar[0].content.lower()
+
+
+def test_bos_sonucta_yeniden_arama_ipucu_eklenir(monkeypatch):
+    """Bos sonuc = agent yolu (select_runner), yani tool orada gercekten var."""
+    metin = _context_metni(monkeypatch, [])
+    assert agent_modulu._YENIDEN_ARAMA_NOTU.strip() in metin
+
+
+def test_sonuc_varken_olmayan_araca_yonlendirilmez(monkeypatch):
+    """Sonuc donen tur tool'suz answer_chain'e gider; context portfolio_kb'den
+    bahsederse model olmayan bir araca yonlendirilmis olur."""
+    docs = [Document(page_content="Yasin 23 yaşında.", metadata={"source": "hakkimda.md"})]
+    metin = _context_metni(monkeypatch, docs)
+    assert "portfolio_kb" not in metin

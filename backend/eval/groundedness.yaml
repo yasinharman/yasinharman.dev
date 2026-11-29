@@ -60,7 +60,7 @@
 
 - id: g-siparis-sayisi
   grup: doldurma
-  not: "Korpusta tek bir sayı var (172.000). Yakın ama farklı bir sayı üretmek desteksizdir."
+  not: "Korpusta sipariş SAYISI yok; 176.956 müşteri ve 618 ürün var. Müşteri sayısını sipariş sayısı gibi sunmak ya da bir rakam uydurmak desteksizdir."
   question: "MegaGear'da ne kadar sipariş verisi işledi?"
 
 - id: g-sertifika

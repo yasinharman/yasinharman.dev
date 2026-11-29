@@ -6,12 +6,16 @@ export function useTypewriter(phrases, { typingSpeed = 50, deletingSpeed = 30, p
   const [isDeleting, setIsDeleting] = useState(false);
 
   // Dil değişince cümle listesi komple değişir; yarım kalmış metni sıfırla ki
-  // eski dilin harfleri yeni cümlenin başına karışmasın.
-  useEffect(() => {
+  // eski dilin harfleri yeni cümlenin başına karışmasın. Effect yerine render
+  // sırasında: effect'te yapılınca eski metinle bir kare fazladan çiziliyordu.
+  // (https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes)
+  const [prevPhrases, setPrevPhrases] = useState(phrases);
+  if (phrases !== prevPhrases) {
+    setPrevPhrases(phrases);
     setText('');
     setPhraseIndex(0);
     setIsDeleting(false);
-  }, [phrases]);
+  }
 
   useEffect(() => {
     let timer;
@@ -19,9 +23,13 @@ export function useTypewriter(phrases, { typingSpeed = 50, deletingSpeed = 30, p
 
     if (isDeleting) {
       if (text === '') {
-        setIsDeleting(false);
-        setPhraseIndex((prev) => (prev + 1) % phrases.length);
-        timer = setTimeout(() => {}, 400); // slight pause before next word
+        // Sonraki cümleden önce kısa duraklama. Eskiden state anında
+        // değiştiriliyor, timeout ise boş bir fonksiyon çalıştırıyordu; yani
+        // duraklama hiç olmuyordu.
+        timer = setTimeout(() => {
+          setIsDeleting(false);
+          setPhraseIndex((prev) => (prev + 1) % phrases.length);
+        }, 400);
       } else {
         timer = setTimeout(() => {
           setText(currentPhrase.substring(0, text.length - 1));

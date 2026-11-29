@@ -140,7 +140,7 @@ Kök dizinden:
 | `npm run dev:frontend` | Yalnızca Vite dev sunucusu                                    |
 | `npm run dev:backend`  | Yalnızca uvicorn (`--reload`, port 8000)                      |
 | `npm run build`        | Frontend'i üretim için derler (`frontend/dist`)               |
-| `npm run lint`         | ESLint — ⚠️ config ve `eslint` bağımlılığı henüz eklenmedi     |
+| `npm run lint`         | Frontend ESLint (`frontend/eslint.config.js`), CI'da da koşar |
 | `npm run test`         | Backend pytest                                                |
 
 ## RAG Servisi (Backend)

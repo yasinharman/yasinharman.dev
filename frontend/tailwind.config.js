@@ -9,6 +9,9 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
+        // Basliklar, logo ve menu `font-bricolage` kullaniyor; tanim olmadigi icin
+        // sinif hicbir sey yapmiyor ve her sey Inter ile ciziliyordu.
+        bricolage: ['"Bricolage Grotesque"', 'Inter', 'sans-serif'],
       },
       colors: {
         background: '#050505',
