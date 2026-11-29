@@ -15,7 +15,33 @@ on:
     - cron: "0 3 * * *"   # UTC 03:00
   workflow_dispatch:
 
+# Varsayilan token yalnizca okuyabilsin; yazma yetkisi gereken tek is (keepalive)
+# kendi izni istiyor.
+permissions:
+  contents: read
+
 jobs:
+  # GitHub, public bir repoda 60 gun commit olmazsa ZAMANLANMIS workflow'lari
+  # kapatir (state: disabled_inactivity). Tam olarak bu oldu: son commit
+  # 2026-09-14, nightly 2026-11-13'te sessizce durdu ve 16 gun boyunca ne
+  # Cloudflare kontrolu ne canli /readyz kostu. Hata da uyari da yok — kirmizi
+  # yanan bir is degil, hic var olmayan bir is.
+  #
+  # Workflow'u API ile yeniden "enable" etmek sayaci sifirliyor; her gece kostugu
+  # icin 60 gune hic ulasilmiyor. Bos commit atan keepalive'lardan farki: git
+  # gecmisini kirletmiyor ve push = Coolify deploy oldugu icin gereksiz deploy
+  # tetiklemiyor.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Zamanlanmis workflow'u etkin tut
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/nightly.yml/enable"
+
   gercek-api:
     # Yalnizca elle (Actions -> Nightly -> Run workflow). Her gece kosmasi ayda
     # 15-30$ API maliyeti demekti; 2026-09-14'te zamanlamadan cikarildi. Asagidaki
@@ -83,8 +109,9 @@ jobs:
       # Kapsayıcı soruda cevap, özet listesini kopyalamakla yetiniyor mu?
       # Rastlantısal bir arıza (ölçüldü: %28) ve mevcut evallerin hiçbiri
       # görmüyordu — retrieval doğru, iddialar destekli, cevap sadece eksikti.
-      # 9 örnek, %28'lik bir regresyonu ~%95 olasılıkla yakalar; her gece
-      # koştuğu için iki geceyi birden kaçırma ihtimali binde 2.
+      # 9 örnek, %28'lik bir regresyonu tek koşuda ~%95 olasılıkla yakalar.
+      # Bu iş artık yalnızca elle koştuğu için (bkz. yukarıdaki `if`), prompt'a
+      # dokunan bir değişiklikten sonra elle tetiklemek gerekir.
       - name: Kapsayıcı soru bütünlüğü (3 ifade × 3 örnek)
         if: always() && steps.kontrol.outputs.hazir == 'true'
         working-directory: backend
