@@ -271,8 +271,18 @@ async def _kb_search(query: str) -> str:
 # prompt_version'a giriyor (bkz. app/version.py).
 _BAGLAM_ONSOZU = (
     "Asagidaki bolumler kullanicinin sorusu icin bilgi tabanindan ZATEN getirildi. "
-    "Cevabini bunlara dayandir. Yetersizse portfolio_kb'yi farkli bir ifadeyle "
-    "yeniden cagirabilirsin.\n\n"
+    "Cevabini bunlara dayandir.\n\n"
+)
+
+# Yeniden arama ipucu YALNIZCA ilk arama bos dondugunde eklenir.
+#
+# Eskiden _BAGLAM_ONSOZU'nun parcasiydi ve her turda gidiyordu. Ama chunk donen
+# turlar (trafigin neredeyse tamami) tool'suz answer_chain'e gidiyor; orada model
+# olmayan bir araca yonlendiriliyordu. Bos sonuc ile agent yolu ayni kosul
+# (select_runner: bulunan == 0), yani ipucu tam olarak tool'un var oldugu yolda kalir.
+_YENIDEN_ARAMA_NOTU = (
+    "\n\nIlk arama sonuc dondurmedi. Soruyu farkli bir ifadeyle portfolio_kb "
+    "ile yeniden arayabilirsin."
 )
 
 _GENISLETME_NOTU = (
@@ -298,7 +308,7 @@ async def initial_context(kb_query: str) -> list[SystemMessage]:
     diyor; modelin "gunumuz"un ne oldugunu bilmesinin baska yolu yok ve bilmeyince
     UYDURUYOR: 2026-08-27'de "kac yillik deneyim" sorusuna "2023 itibariyla ~1 yil
     6 ay" cevabi geldi — hicbir kaynakta olmayan bir yila demirleyerek. Tarih
-    SYSTEM_PROMPT'a degil buraya konuyor cunku agent_executor lru_cache'li:
+    SYSTEM_PROMPT'a degil buraya konuyor cunku answer_chain lru_cache'li:
     prompt'a gomulseydi surec ne kadar ayakta kalirsa tarih o kadar eskirdi.
     """
     mesajlar = [SystemMessage(content=f"Bugunun tarihi: {date.today().isoformat()}.")]
@@ -306,7 +316,9 @@ async def initial_context(kb_query: str) -> list[SystemMessage]:
         return mesajlar
     docs = await kb_search(kb_query)
     govde = _format_docs(docs)
-    if any(d.metadata.get("expanded_from") for d in docs):
+    if not docs:
+        govde += _YENIDEN_ARAMA_NOTU
+    elif any(d.metadata.get("expanded_from") for d in docs):
         govde += _GENISLETME_NOTU
     mesajlar.append(SystemMessage(content=_BAGLAM_ONSOZU + govde))
     return mesajlar

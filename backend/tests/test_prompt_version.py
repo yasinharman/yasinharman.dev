@@ -54,3 +54,10 @@ def test_baglam_onsozu_degisince_de_degisir(monkeypatch):
     monkeypatch.setattr(version_modulu, "_BAGLAM_ONSOZU",
                         version_modulu._BAGLAM_ONSOZU + " ")
     assert _taze() != once
+
+
+def test_yeniden_arama_notu_degisince_de_degisir(monkeypatch):
+    once = _taze()
+    monkeypatch.setattr(version_modulu, "_YENIDEN_ARAMA_NOTU",
+                        version_modulu._YENIDEN_ARAMA_NOTU + " ")
+    assert _taze() != once
