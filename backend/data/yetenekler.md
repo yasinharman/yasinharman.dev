@@ -14,6 +14,8 @@ Yasin'in bildiği ve projelerinde aktif olarak kullandığı teknolojiler ve ara
 - Dokploy ve Coolify — deployment yönetimi
 - Ubuntu Linux ve VPS yönetimi
 - OpenAI API — LLM entegrasyonları
+- Claude — Anthropic'in büyük dil modeli
+- MCP (Model Context Protocol) — LLM'leri harici araç ve veri kaynaklarına bağlama
 - Scrapy ve Playwright — web scraping
 - SQLAlchemy ORM — veritabanı katmanı
 - FastAPI — RESTful API ve LLM tabanlı backend servisleri

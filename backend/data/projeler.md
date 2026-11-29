@@ -9,21 +9,29 @@ Yasin Harman'ın geliştirdiği üç ana proje şunlardır:
 - Business Data Finder (BusinessInfoFinder) — n8n Tabanlı Şirket İletişim Bilgisi
   Bulma Aracı
 
+Yasin'in tüm projeleri ve iş deneyimleri yasinharman.dev sitesinde sergilenir:
+projeler görselleri, teknolojileri ve GitHub linkleriyle "Projelerim" sayfasında,
+iş deneyimleri "İş Tecrübelerim" sayfasında yer alır.
+
 ## Kişisel Yapay Zeka Asistanı (yasinharman.dev) — RAG Agent
 
 Şu anda konuşmakta olduğunuz, RAG (Retrieval-Augmented Generation) mimarisine sahip
 yapay zeka asistanıdır (Jarvis). Amaç, kullanıcıların Yasin hakkındaki bilgilere
-doğal dil ile erişebilmesidir. Teknik bileşenler:
+doğal dil ile erişebilmesidir; Yasin'in tüm projelerine ve deneyimine
+yasinharman.dev üzerinden ulaşılabilir. Teknik bileşenler:
 
 - Frontend: React + Vite tabanlı arayüz (ilk tasarım Aura Build ile yapıldı).
 - Backend: Python FastAPI + LangChain tabanlı RAG servisi; agent, portfolio_kb
   adlı retrieval tool'unu kullanır.
-- Vector store: Supabase (PostgreSQL + pgvector) üzerinde anlamsal veri depolama;
-  OpenAI embedding modeli ve Cohere rerank ile iki aşamalı retrieval.
-- LLM: OpenAI GPT-4o-mini; prompt mühendisliği ile modelin yalnızca tanımlı veri
-  seti dahilinde cevap vermesi sağlandı (veri gizliliği ve yanıt tutarlılığı).
-- Deployment: Docker ile containerize edildi, Coolify üzerinden canlıya alındı.
-- Kaynak kod: github.com/yasinharman/PortfolioWebsite
+- Retrieval: Supabase (PostgreSQL + pgvector) vektör veritabanında OpenAI
+  embedding ve Cohere Rerank ile iki aşamalı arama; skor eşiğinin altındaki
+  sonuçlar elenir ve GPT-4o-mini modeli yalnızca Yasin hakkındaki doğru bilgilerle
+  beslenir.
+- Prompt mühendisliği ile asistanın yalnızca tanımlı veri seti dahilinde cevap
+  vermesi sağlandı; retrieval kalitesi bir golden set (soru seti) ile ölçülür.
+- Deployment: Docker ile containerize edildi, Coolify üzerinden Yasin'in kendi
+  sunucusunda canlıya alındı.
+- Kaynak kod: github.com/yasinharman/yasinharman.dev
 
 ## Internship Tracker — Uçtan Uca Otomatize İş İlanı ETL ve Dashboard Sistemi
 

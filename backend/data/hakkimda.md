@@ -3,9 +3,12 @@
 ## Kimdir
 
 Yasin Harman, İstanbul'da yaşayan 21 yaşında bir Python geliştiricisidir. Uzmanlık
-alanı AI Engineering ve AI Automation Engineering'dir. Büyük dil modellerini (LLM)
-uygulamalara entegre ederek akıllı sistemler ve uçtan uca otomasyon çözümleri
-üretir. Teknoloji ve yazılım Yasin için sadece bir meslek değil, çocukluğundan beri
+alanı Yapay Zeka Mühendisliği (AI Engineering) ve Otomasyon (Automation
+Engineering)'dur. Büyük dil modellerini (LLM) uygulamalara entegre ederek akıllı
+sistemler ve uçtan uca otomasyon çözümleri üretir. Web scraping (Scrapy,
+Playwright, reverse engineering), veri analizi ve süreç otomasyonu deneyimini
+yapay zeka araçlarıyla birleştirerek monoton iş süreçlerini otomatize eder.
+Teknoloji ve yazılım Yasin için sadece bir meslek değil, çocukluğundan beri
 süregelen bir tutkudur.
 
 ## Eğitim
@@ -29,6 +32,14 @@ sahiplenir: geliştirme, containerization, deployment ve bakım süreçlerini te
 başına yönetebilir. Bu onu sadece kod yazan değil, ürün ortaya koyan bir
 geliştirici yapar.
 
+## Topluluk ve Gönüllü Çalışmalar
+
+Yasin Harman, Ekim 2025'ten bu yana Google Developers Group (GDG) On Campus
+kulübünün proje takımında üyedir. Yasin'in yer aldığı topluluk ve gönüllü çalışma
+budur: kulüp bünyesindeki proje takımında aktif rol alarak modern yazılım
+geliştirme süreçlerine ve topluluk projelerine katkı sağlar. Bu bir iş deneyimi
+değil, gönüllü bir topluluk çalışmasıdır.
+
 ## Hobiler
 
 Yasin boş zamanlarında yarışmacı düzeyde powerlifting sporu yapar (squat, bench
@@ -43,7 +54,7 @@ aşağıdaki kanalları kullanabilir:
 
 - E-posta: contact@yasinharman.dev
 - Kişisel web sitesi: yasinharman.dev
-- LinkedIn: linkedin.com/in/yasin-harman
+- LinkedIn: linkedin.com/in/yasin-harman-68737339a
 - GitHub: github.com/yasinharman
 - Upwork: upwork.com/freelancers/~013fbee1828b285d61
 - Konum: İstanbul, Türkiye

@@ -79,7 +79,7 @@
   # "İş Deneyimlerinin Listesi" chunk'ı MegaGear'ı üç satırda özetliyor ve
   # expected_sources'u tek başına karşılıyordu — "ne yaptı" sorusunun cevabı o değil.
   question: "Yasin MegaGear'da ne yaptı?"
-  expected_all: ["Customer/Product Scoring Engine", "172.000 sipariş"]
+  expected_all: ["Customer/Product Scoring Engine", "176.956 müşteri"]
 - id: deneyim-megagear-detay
   question: "Yasin'in e-ticaret veri altyapısı deneyimi var mı?"
   expected_substrings: ["Etsy", "Shopify"]
@@ -88,14 +88,16 @@
   expected_substrings: ["segment", "Python"]
 - id: deneyim-upwork
   question: "Yasin freelance çalışıyor mu?"
-  expected_all: ["Outlier platformunda", "pull request"]
+  expected_all: ["Upwork üzerinden Scale AI", "pull request"]
 - id: deneyim-scaleai
   question: "Yasin'in LLM eğitimi ile ilgili deneyimi var mı?"
   expected_all: ["Scale AI", "pull request"]
 - id: deneyim-topluluk
-  # GDG On Campus 20.07.2026'da korpustan çıkarıldı; artık topluluk verisi yok.
+  # GDG On Campus 20.07.2026'da korpustan cikarilmisti: deneyim.md'de durdugu icin
+  # "is tecrubeleri" ozetine is deneyimi gibi giriyordu. CV'ye geri donunce
+  # hakkimda.md'ye AYRI bir bolum olarak eklendi; deneyim.md'nin genislemesine girmez.
   question: "Yasin hangi topluluklarda yer alıyor?"
-  negative: true
+  expected_all: ["GDG", "proje takımında"]
 
 # --- Hakkımda ---
 - id: hakkimda-yas
